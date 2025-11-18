@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title>Naeem | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #0a0a0a 0%, #000 100%);
+      color: #f0f0f0;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+   
+    nav {
+      width: 100%;
+      background: rgba(10, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+      transition: 0.4s ease;
+      border-bottom: 1px solid rgba(255, 0, 0, 0.3);
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+    }
+
+    nav.scrolled {
+      background: rgba(20, 0, 0, 0.95);
+      box-shadow: 0 4px 15px rgba(255, 0, 0, 0.5);
+    }
+
+    .logo span {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #ff2e2e;
+      letter-spacing: 1px;
+    }
+
+    .links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .link a {
+      color: #f1f1f1;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .link a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: #ff2e2e;
+      transition: 0.3s;
+    }
+
+    .link a:hover::after {
+      width: 100%;
+    }
+
+    .hamburg {
+      display: none;
+      font-size: 25px;
+      color: #f1f1f1;
+      cursor: pointer;
+    }
+
+    .dropdown {
+      display: none;
+    }
+
+    /* ---------- HOME SECTION ---------- */
+    section {
+      padding: 120px 60px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 1s ease;
+    }
+
+    .home-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .home-content .image img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #ff2e2e;
+      box-shadow: 0 0 40px #ff2e2e;
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    .home-content .image img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 60px #ff5050;
+    }
+
+    .home-content .content {
+      max-width: 600px;
+      animation: slideUp 1.3s ease;
+    }
+
+    .home-content h1 {
+      font-size: 2.8em;
+      margin-bottom: 10px;
+    }
+
+    .home-content h1 span {
+      color: #ff2e2e;
+    }
+
+    .typewriter {
+      font-size: 1.3em;
+      margin-bottom: 15px;
+    }
+
+    .typewriter-text {
+      color: #ff2e2e;
+      font-weight: bold;
+    }
+
+    p {
+      color: #cfcfcf;
+      line-height: 1.6em;
+      margin-bottom: 20px;
+    }
+
+    .social-links a {
+      color: #ff2e2e;
+      margin-right: 20px;
+      font-size: 1.4em;
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    .social-links a:hover {
+      transform: scale(1.2);
+      color: #fff;
+    }
+
+    .btn button {
+      background: linear-gradient(90deg, #ff2e2e, #cc0000);
+      color: #0f0f0f;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+    }
+
+    .btn button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(255, 0, 0, 0.7);
+    }
+
+    /* ---------- ABOUT SECTION ---------- */
+    .about {
+      background: #0d0d0d;
+      text-align: center;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .about .title span {
+      font-size: 2.3em;
+      color: #ff2e2e;
+      font-weight: bold;
+      margin-bottom: 25px;
+      display: block;
+    }
+
+    .about-details {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 40px;
+    }
+
+    .about-details .left img {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 35px #ff2e2e;
+      border: 3px solid #ff2e2e;
+      transition: transform 0.5s;
+    }
+
+    .about-details .left img:hover {
+      transform: scale(1.05);
+    }
+
+    .about-details .right {
+      max-width: 500px;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .about-details .right.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .about-details .right h2 {
+      color: #ff2e2e;
+      margin-bottom: 10px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes slideUp {
+      from {opacity: 0; transform: translateY(40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @media (max-width: 768px) {
+      .links {
+        display: none;
+      }
+      .hamburg {
+        display: block;
+      }
+      .dropdown {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        background: rgba(20, 0, 0, 0.98);
+        width: 220px;
+        height: 100vh;
+        transition: 0.4s;
+        padding-top: 80px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .dropdown.show { right: 0; }
+      .dropdown a {
+        display: block;
+        padding: 15px;
+        color: #f1f1f1;
+        text-decoration: none;
+        font-size: 1.2em;
+      }
+      .dropdown a:hover {
+        background: #ff2e2e;
+        color: #0f0f0f;
+      }
+      .dropdown .close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 1.5em;
+        color: #f1f1f1;
+        cursor: pointer;
+      }
+      section { padding: 100px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo"><span>Naeem</span></div>
+  <div class="links">
+    <div class="link"><a href="#home">Home</a></div>
+    <div class="link"><a href="#about">About</a></div>
+  </div>
+  <i class="fa-solid fa-bars hamburg" onclick="Hamburg()"></i>
+  <div class="dropdown" id="dropdown">
+    <i class="fa-solid fa-xmark close" onclick="cancel()"></i>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<section id="home">
+  <div class="home-content">
+    <div class="image">
+      <img src="main.jpeg" alt="Profile Picture">
+    </div>
+    <div class="content">
+      <h1>Hey, I'm <span>Naeem</span></h1>
+      <div class="typewriter">I'm a <span class="typewriter-text"></span></div>
+      <p>Welcome to my portfolio! I’m passionate about dark, atmospheric visuals and building digital experiences that blend creativity and precision. Let’s create something powerful together.</p>
+      <div class="social-links">
+        <a href="https://github.com/Sc0rpzz" target="_blank"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.instagram.com/vigelantea/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/feed/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://x.com/Vigelantea" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+      <div class="btn">
+        <button>Hire Me</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="content">
+    <div class="title"><span>About Me</span></div>
+    <div class="about-details">
+      <div class="left">
+        <img src="main.jpeg" alt="Naeem">
+      </div>
+      <div class="right" id="aboutText">
+        <h2>I'm Naeem</h2>
+        <p>I’m an ambitious learner and creator who loves combining visual storytelling with technical design. My work takes inspiration from moody tones, glowing contrasts, and the beauty of controlled chaos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const dropdown = document.getElementById("dropdown");
+  const nav = document.querySelector("nav");
+  const aboutText = document.getElementById("aboutText");
+
+  function Hamburg() { dropdown.classList.add("show"); }
+  function cancel() { dropdown.classList.remove("show"); }
+
+  // Typewriter effect
+  const texts = ["Developer", "Marketer", "Content Creator"];
+  let count = 0, index = 0, currentText = "", letter = "";
+
+  function type() {
+    if (count === texts.length) count = 0;
+    currentText = texts[count];
+    letter = currentText.slice(0, ++index);
+
+    document.querySelector(".typewriter-text").textContent = letter;
+    if (letter.length === currentText.length) {
+      count++;
+      index = 0;
+      setTimeout(type, 1200);
+    } else {
+      setTimeout(type, 150);
+    }
+  }
+  type();
+
+  // Scroll nav effect
+  window.addEventListener("scroll", () => {
+    nav.classList.toggle("scrolled", window.scrollY > 50);
+  });
+
+  // Fade-in about section
+  window.addEventListener("scroll", () => {
+    const rect = aboutText.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 150) {
+      aboutText.classList.add("visible");
+    }
+  });
+</script>
+
+</body>
+</html>
